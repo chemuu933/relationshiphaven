@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Staff Workspace | Relationship Haven Organization</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<meta name="theme-color" content="#9b1c4f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Staff Workspace Styling */
+.desk-body {
+  background-color: var(--mist);
+  min-height: 100vh;
+}
+
+.desk-header {
+  background: var(--navy);
+  color: #ffffff;
+  border-bottom: 3px solid var(--crimson);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.desk-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.desk-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.desk-brand img {
+  height: 40px;
+  background: #ffffff;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+}
+
+.desk-brand-title strong {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  display: block;
+}
+
+.desk-brand-title small {
+  font-size: 0.78rem;
+  color: #a8a5be;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.desk-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  border-radius: var(--radius-full);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Tabs & Layout */
+.desk-shell {
+  padding: 32px 0 72px;
+}
+
+.desk-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 2px solid var(--line);
+  margin-bottom: 28px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.desk-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font-family: 'Figtree', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink-light);
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.desk-tab:hover {
+  color: var(--crimson);
+}
+
+.desk-tab.active {
+  color: var(--crimson);
+  border-bottom-color: var(--crimson);
+  background: var(--surface);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.tab-pane {
+  display: none;
+  animation: paneIn 0.2s ease both;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+@keyframes paneIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Stat Cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-card-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-card-value {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--crimson);
+  line-height: 1;
+}
+
+.stat-card-desc {
+  font-size: 0.84rem;
+  color: var(--ink-light);
+}
+
+/* Management Panels */
+.desk-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 28px;
+}
+
+.desk-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.desk-card-header h2 {
+  font-size: 1.4rem;
+  margin: 0;
+  color: var(--ink);
+}
+
+/* Tables */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+}
+
+.desk-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.94rem;
+}
+
+.desk-table th {
+  background: var(--mist);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--line);
+  white-space: nowrap;
+}
+
+.desk-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  vertical-align: middle;
+}
+
+.desk-table tr:last-child td {
+  border-bottom: none;
+}
+
+.desk-table tr:hover td {
+  background: var(--rose);
+}
+
+.thumb-preview {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-published, .badge-completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-draft, .badge-upcoming {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-ongoing {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.btn-icon {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.btn-icon:hover {
+  background: var(--crimson-subtle);
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.btn-danger {
+  color: #dc2626;
+}
+
+.btn-danger:hover {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+/* Modals */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(14, 14, 28, 0.75);
+  backdrop-filter: blur(6px);
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  max-width: 680px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px;
+  box-shadow: var(--shadow-xl);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: var(--crimson);
+  font-size: 1.35rem;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--mute);
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--crimson);
+}
+
+/* Forms */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-full {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+
+.field label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--crimson);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--crimson-glow);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.field small {
+  color: var(--mute);
+  font-size: 0.82rem;
+}
+
+/* Toasts */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-left: 5px solid var(--crimson);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toastIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Passcode Wall */
+#gate-wall {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 80px);
+  padding: 24px;
+}
+
+.gate-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 44px 36px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.gate-card img {
+  height: 54px;
+  margin: 0 auto 18px;
+}
+
+.gate-card h1 {
+  font-size: 1.55rem;
+  margin-bottom: 8px;
+}
+
+.gate-card p {
+  font-size: 0.94rem;
+  color: var(--mute);
+  margin-bottom: 24px;
+}
+
+.gate-hint {
+  font-size: 0.82rem;
+  color: var(--mute);
+  margin-top: 18px;
+  background: var(--mist);
+  padding: 10px 14px;
+  border-radius: var(--radius-xs);
+  text-align: left;
+}
+</style>
+</head>
+<body class="desk-body">
+
+<!-- Header -->
+<header class="desk-header">
+  <div class="wrap">
+    <a href="index.html" class="desk-brand" title="View Public Website">
+      <img src="logo.jpg" alt="RHO Logo">
+      <div class="desk-brand-title">
+        <strong>Relationship Haven Organization</strong>
+        <small>Staff Workspace</small>
+      </div>
+    </a>
+    <div class="desk-actions">
+      <a href="index.html" class="btn btn-sm btn-secondary" target="_blank" rel="noopener">Open Website &rarr;</a>
+      <button id="desk-logout-btn" class="btn btn-sm btn-secondary" style="display: none;">Exit</button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Shell -->
+<main>
+  <!-- 1. Passcode Gate -->
+  <div id="gate-wall">
+    <div class="gate-card">
+      <img src="logo.jpg" alt="RHO Logo">
+      <h1>Staff Access</h1>
+      <p>Enter your authorization key to access website management and records.</p>
+      <form id="gate-form">
+        <div class="field" style="text-align: left;">
+          <label for="gate-pass">Access Key</label>
+          <input type="password" id="gate-pass" autocomplete="current-password" required placeholder="Enter key">
+          <span class="err" id="gate-err" style="margin-top: 6px;"></span>
+        </div>
+        <button class="btn" type="submit" id="gate-submit-btn" style="width: 100%;">Authorize</button>
+        <div class="gate-hint">
+          <strong>Initial access key:</strong> <code>rho2026</code><br>
+          Can be updated at any time in the <em>Settings</em> tab.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Protected Desk View -->
+  <div id="desk-view" class="wrap desk-shell" style="display: none;">
+
+    <!-- Tabs -->
+    <div class="desk-tabs" role="tablist">
+      <button class="desk-tab active" data-tab="tab-overview">📊 Dashboard</button>
+      <button class="desk-tab" data-tab="tab-org">📞 Org & Contacts</button>
+      <button class="desk-tab" data-tab="tab-home">🏠 Home & Hero</button>
+      <button class="desk-tab" data-tab="tab-about">📖 About & Values</button>
+      <button class="desk-tab" data-tab="tab-progs">🧭 7 Programmes</button>
+      <button class="desk-tab" data-tab="tab-impact">🌟 Impact Story</button>
+      <button class="desk-tab" data-tab="tab-activities">📅 Activities</button>
+      <button class="desk-tab" data-tab="tab-news">📰 Announcements</button>
+      <button class="desk-tab" data-tab="tab-partners">🤝 Partners</button>
+      <button class="desk-tab" data-tab="tab-backup">💾 Backup & Sync</button>
+      <button class="desk-tab" data-tab="tab-settings">🔒 Settings</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-pane active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-card-title">Live Announcements</span>
+          <span class="stat-card-value" id="stat-news-count">0</span>
+          <span class="stat-card-desc">Published on Haven Media</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-title">Outreach Activities</span>
+          <span class="stat-card-value" id="stat-act-count">0</span>
+          <span class="stat-card-desc">Community events on Impact</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-title">Programme Areas</span>
+          <span class="stat-card-value" id="stat-prog-count">7</span>
+          <span class="stat-card-desc">Interactive circular explorer</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card-title">Partners</span>
+          <span class="stat-card-value" id="stat-partner-count">0</span>
+          <span class="stat-card-desc">Verified partner organizations</span>
+        </div>
+      </div>
+
+      <div class="desk-card">
+        <div class="desk-card-header">
+          <h2>Quick Management Shortcuts</h2>
+        </div>
+        <div class="row" style="margin-top: 0;">
+          <button class="btn" onclick="openPostModal()">+ New Announcement</button>
+          <button class="btn" onclick="openActivityModal()">+ New Activity / Event</button>
+          <button class="btn alt" onclick="switchTab('tab-org')">Change Phone / Email</button>
+          <button class="btn alt" onclick="switchTab('tab-home')">Edit Home Headline</button>
+          <button class="btn alt" onclick="exportDataJsonFile()">Download Backup (.json)</button>
+        </div>
+      </div>
+
+      <div class="desk-card">
+        <div class="desk-card-header">
+          <h2>Active Organization Details</h2>
+          <button class="btn-icon" onclick="switchTab('tab-org')">Edit</button>
+        </div>
+        <div style="line-height: 1.85;">
+          <p><strong>Organization:</strong> <span id="ov-name"></span></p>
+          <p><strong>Tagline:</strong> <span id="ov-tagline"></span></p>
+          <p><strong>Official Email:</strong> <span id="ov-email"></span></p>
+          <p><strong>Official Phone:</strong> <span id="ov-phone"></span></p>
+          <p><strong>Physical Location:</strong> <span id="ov-location"></span></p>
+          <p><strong>Facebook:</strong> <span id="ov-facebook"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ORGANIZATION & CONTACTS -->
+    <section id="tab-org" class="tab-pane">
+      <div class="desk-card">
+        <div class="desk-card-header">
+          <h2>Organization Identity & Contact Coordinates</h2>
+        </div>
+        <form id="org-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="cfg-org-name">Organization Name</label>
+              <input id="cfg-org-name" required>
+            </div>
+            <div class="field">
+              <label for="cfg-tagline">Tagline / Motto</label>
+              <input id="cfg-tagline" required>
+            </div>
+            <div class="field">
+              <label for="cfg-email">Official Email</label>
+              <input id="cfg-email" type="email" required>
+            </div>
+            <div class="field">
+              <label for="cfg-phone">Phone Number</label>
+              <input id="cfg-phone" placeholder="e.g. +254 700 000 000 (leave empty for 'to be announced')">
+              <small>Leave empty to display "to be announced", or enter any active number.</small>
+            </div>
+            <div class="field">
+              <label for="cfg-location">Physical Location</label>
+              <input id="cfg-location" required>
+            </div>
+            <div class="field">
+              <label for="cfg-facebook">Facebook Display Name</label>
+              <input id="cfg-facebook" required>
+            </div>
+            <div class="field form-full">
+              <label for="cfg-fburl">Facebook Page URL</label>
+              <input id="cfg-fburl" type="url">
+            </div>
+            <div class="field form-full">
+              <label for="cfg-video-embed">Featured Video Embed URL (Haven Media Spotlight)</label>
+              <input id="cfg-video-embed">
+            </div>
+            <div class="field form-full">
+              <label for="cfg-reg-notice">Footer Registration Notice</label>
+              <input id="cfg-reg-notice">
+            </div>
+          </div>
+          <div class="row" style="margin-top: 20px;">
+            <button class="btn" type="submit">Save Organization Details</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: HOME & HERO -->
+    <section id="tab-home" class="tab-pane">
+      <div class="desk-card">
+        <div class="desk-card-header">
+          <h2>Home Page: Hero & Intro Text</h2>
+        </div>
+        <form id="home-form">
+          <div class="field">
+            <label for="cfg-hero-slogan">Hero Slogan Chip</label>
+            <input id="cfg-hero-slogan" required>
+          </div>
+          <div class="field">
+            <label for="cfg-hero-title">Main Hero Headline</label>
+            <textarea id="cfg-hero-title" rows="2" required></textarea>
+          </div>
+          <div class="field">
+            <label for="cfg-hero-lead">Hero Lead Paragraph</label>
+            <textarea id="cfg-hero-lead" rows="3" required></textarea>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cfg-intro-slogan">Intro Sub-Slogan</label>
+              <input id="cfg-intro-slogan" required>
+            </div>
+            <div class="field">
+              <label for="cfg-intro-title">Intro Section Headline</label>
+              <input id="cfg-intro-title" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cfg-intro-lead">Intro Description</label>
+            <textarea id="cfg-intro-lead" rows="3" required></textarea>
+          </div>
+          <div class="row" style="margin-top: 20px;">
+            <button class="btn" type="submit">Save Home Text</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 4: ABOUT & VALUES -->
+    <section id="tab-about" class="tab-pane">
+      <div class="desk-card">
+        <div class="desk-card-header">
+          <h2>Vision & Mission Statements</h2>
+        </div>
+        <form id="about-form">
+          <div class="field">
+            <label for="cfg-vision">Vision Statement</label>
+            <textarea id="cfg-vision" rows="3" required></textarea>
+          </div>
+          <div class="field">
+            <label for="cfg-mission">Mission Statement</label>
+            <textarea id="cfg-mission" rows="3" required></textarea>
+          </div>
+          <div class="row" style="margin-top: 20px;">
+            <button class="btn" type="submit">Save Vision & Mission</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="desk-card">
+        <div class="desk-card-header">
+          <h2>8 Core Values ("What we stand for")</h2>
+          <button class="btn btn-sm" onclick="openValueModal()">+ Add Value</button>
+        </div>
+        <div class="table-responsive">
+          <table class="desk-table">
+            <thead>
+              <tr>
+                <th>Value Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="values-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 7 PROGRAMME AREAS -->
+    <section id="tab-progs" class="tab-pane">
+      <div class="desk-card">
+        <div class="desk-card-header">
+          <div>
+            <h2>Manage Programme Areas</h2>
+            <p style="margin: 4px 0 0; color: var(--mute);">These drive the interactive circular explorer on <code>programmes.html</code>.</p>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="desk-table">
+            <thead>
+              <tr>
+                <th>Short Tab Name</th>
+                <th>Full Programme Title</th>
+                <th>Activities Count</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="progs-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: IMPACT STORY -->
+    <section id="tab-impact" class="tab-pane">
+      <div class="desk-card">
+        <div class="desk-card-header">
+          <h2>Featured Impact Story</h2>
+        </div>
+        <form id="impact-form">
+          <div class="field">
+            <label for="cfg-story-kicker">Story Kicker</label>
+            <input id="cfg-story-kicker" required>
+          </div>
+          <div class="field">
+            <label for="cfg-story-title">Story Headline</label>
+            <input id="cfg-story-title" required>
+          </div>
+          <div class="field">
+            <label for="cfg-story-intro">Intro Callout</label>
+            <textarea id="cfg-story-intro" rows="3" required></textarea>
+          </div>
+          <div class="field">
+            <label for="cfg-story-image">Featured Photo</label>
+            <input id="cfg-story-image" required>
+          </div>
+          <div class="row" style="margin-top: 20px;">
+            <button class="btn" type="submit">Save Impact Story</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 7: ACTIVITIES -->
+    <section id="tab-activities" class="tab-pane">
+      <div class="desk-card">
+        <div class="desk-card-header">
+          <div>
+            <h2>Community Projects & Activities</h2>
+            <p style="margin: 4px 0 0; color: var(--mute);">Outreach activities displayed on <code>impact.html</code> with lightbox.</p>
+          </div>
+          <button class="btn" onclick="openActivityModal()">+ Add Activity</button>
+        </div>
+        <div class="table-responsive">
+          <table class="desk-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Programme Area</th>
+                <th>Status</th>
+                <th>Timing / Location</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="act-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 8: ANNOUNCEMENTS -->
+    <section id="tab-news" class="tab-pane">
+      <div class="desk-card">
+        <div class="desk-card-header">
+          <div>
+            <h2>Haven Media News & Announcements</h2>
+            <p style="margin: 4px 0 0; color: var(--mute);">Articles, press releases and announcements on <code>media.html</code>.</p>
+          </div>
+          <button class="btn" onclick="openPostModal()">+ Add Announcement</button>
+        </div>
+        <div class="table-responsive">
+          <table class="desk-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="news-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 9: PARTNERS -->
+    <section id="tab-partners" class="tab-pane">
+      <div class="desk-card">
+        <div class="desk-card-header">
+          <div>
+            <h2>Partner Organizations</h2>
+            <p style="margin: 4px 0 0; color: var(--mute);">Logos and partner names shown on <code>media.html</code>.</p>
+          </div>
+          <button class="btn" onclick="openPartnerModal()">+ Add Partner</button>
+        </div>
+        <div class="table-responsive">
+          <table class="desk-table">
+            <thead>
+              <tr>
+                <th>Logo</th>
+                <th>Name</th>
+                <th>File / URL</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="partners-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 10: BACKUP & SYNC -->
+    <section id="tab-backup" class="tab-pane">
+      <div class="desk-card">
+        <div class="desk-card-header">
+          <h2>Data Portability & GitHub Pages Sync</h2>
+        </div>
+        <p>Changes are saved instantly in your browser storage and render on all website pages. You can also export backups or generate updated files for permanent GitHub Pages hosting.</p>
+
+        <div class="grid3" style="margin-top: 24px;">
+          <div class="path">
+            <h3>Download JSON</h3>
+            <p>Save an exact copy of all records to a `.json` backup file on your computer.</p>
+            <button class="btn btn-sm" onclick="exportDataJsonFile()">Download JSON Backup</button>
+          </div>
+          <div class="path">
+            <h3>Restore JSON</h3>
+            <p>Load and restore records from any previously downloaded backup file.</p>
+            <label class="btn btn-sm alt" style="cursor: pointer; display: inline-flex;">
+              Import Backup File
+              <input type="file" id="import-json-file" accept=".json" style="display: none;">
+            </label>
+          </div>
+          <div class="path">
+            <h3>Publish to GitHub</h3>
+            <p>Download the updated <code>data.js</code> file to commit to GitHub for permanent worldwide hosting.</p>
+            <button class="btn btn-sm" onclick="exportDataJsFile()">Export data.js</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line);">
+          <h3 style="color: #dc2626; font-size: 1.15rem;">Factory Reset</h3>
+          <p style="color: var(--mute);">Clear custom modifications and return to verified organization defaults.</p>
+          <button class="btn btn-sm btn-danger" onclick="confirmResetDefaults()">Reset to Defaults</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 11: SETTINGS -->
+    <section id="tab-settings" class="tab-pane">
+      <div class="desk-card">
+        <div class="desk-card-header">
+          <h2>Change Access Passcode</h2>
+        </div>
+        <form id="password-form" style="max-width: 460px;">
+          <div class="field">
+            <label for="curr-pass">Current Passcode</label>
+            <input type="password" id="curr-pass" required>
+          </div>
+          <div class="field">
+            <label for="new-pass">New Passcode</label>
+            <input type="password" id="new-pass" required minlength="4">
+            <small>At least 4 characters.</small>
+          </div>
+          <div class="field">
+            <label for="confirm-pass">Confirm New Passcode</label>
+            <input type="password" id="confirm-pass" required minlength="4">
+          </div>
+          <span class="err" id="pass-err"></span>
+          <div class="row" style="margin-top: 16px;">
+            <button class="btn" type="submit">Update Passcode</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- MODAL: ADD / EDIT NEWS -->
+<div id="post-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="post-modal-title">New Announcement</h3>
+      <button class="modal-close" onclick="closeModal('post-modal')">&times;</button>
+    </div>
+    <form id="post-form">
+      <input type="hidden" id="post-id">
+      <div class="field">
+        <label for="post-title">Title *</label>
+        <input id="post-title" required>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="post-category">Category</label>
+          <select id="post-category">
+            <option>Mental Health</option>
+            <option>Peacebuilding</option>
+            <option>Youth Empowerment</option>
+            <option>Community Outreach</option>
+            <option>Civic Engagement</option>
+            <option>Inclusion</option>
+            <option>Announcement</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="post-date">Date</label>
+          <input type="date" id="post-date">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="post-author">Author / Source</label>
+          <input id="post-author">
+        </div>
+        <div class="field">
+          <label for="post-status">Status</label>
+          <select id="post-status">
+            <option value="published">Published (Live)</option>
+            <option value="draft">Draft (Hidden)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="post-image-select">Photo</label>
+        <select id="post-image-select" onchange="handleImageSelect('post-image-select', 'post-image')"></select>
+      </div>
+      <div class="field">
+        <label for="post-image">Or Image File / URL</label>
+        <input id="post-image">
+        <input type="file" id="post-image-file" accept="image/*" style="margin-top: 6px;" onchange="handleFileUpload(event, 'post-image', 'post-image-preview')">
+        <img id="post-image-preview" src="" alt="Preview" style="max-height: 100px; display: none; margin-top: 6px; border-radius: var(--radius-xs);">
+      </div>
+      <div class="field">
+        <label for="post-excerpt">Short Excerpt / Summary *</label>
+        <textarea id="post-excerpt" rows="2" required></textarea>
+      </div>
+      <div class="field">
+        <label for="post-content">Full Article / Details</label>
+        <textarea id="post-content" rows="4"></textarea>
+      </div>
+      <div class="field">
+        <label for="post-link">External Link / Video (Optional)</label>
+        <input id="post-link">
+      </div>
+      <div class="row" style="margin-top: 20px; justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('post-modal')">Cancel</button>
+        <button type="submit" class="btn">Save Announcement</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ADD / EDIT ACTIVITY -->
+<div id="activity-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="act-modal-title">Activity / Event</h3>
+      <button class="modal-close" onclick="closeModal('activity-modal')">&times;</button>
+    </div>
+    <form id="activity-form">
+      <input type="hidden" id="act-id">
+      <div class="field">
+        <label for="act-title">Title *</label>
+        <input id="act-title" required>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="act-category">Programme Area</label>
+          <select id="act-category">
+            <option>Community Outreach</option>
+            <option>Mental Health & Wellness</option>
+            <option>Youth Empowerment</option>
+            <option>Peacebuilding & Social Cohesion</option>
+            <option>Volunteerism</option>
+            <option>Marginalized Inclusivity</option>
+            <option>Civic Engagement</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="act-status">Status</label>
+          <select id="act-status">
+            <option value="completed">Completed</option>
+            <option value="upcoming">Upcoming</option>
+            <option value="ongoing">Ongoing</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="act-date">Date / Timing</label>
+          <input id="act-date">
+        </div>
+        <div class="field">
+          <label for="act-location">Location</label>
+          <input id="act-location">
+        </div>
+      </div>
+      <div class="field">
+        <label for="act-image-select">Photo</label>
+        <select id="act-image-select" onchange="handleImageSelect('act-image-select', 'act-image')"></select>
+      </div>
+      <div class="field">
+        <label for="act-image">Or Image File / URL</label>
+        <input id="act-image">
+        <input type="file" id="act-image-file" accept="image/*" style="margin-top: 6px;" onchange="handleFileUpload(event, 'act-image', 'act-image-preview')">
+        <img id="act-image-preview" src="" alt="Preview" style="max-height: 100px; display: none; margin-top: 6px; border-radius: var(--radius-xs);">
+      </div>
+      <div class="field">
+        <label for="act-desc">Description / Outcomes</label>
+        <textarea id="act-desc" rows="3"></textarea>
+      </div>
+      <div class="row" style="margin-top: 20px; justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('activity-modal')">Cancel</button>
+        <button type="submit" class="btn">Save Activity</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ADD / EDIT PARTNER -->
+<div id="partner-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="partner-modal-title">Partner Organization</h3>
+      <button class="modal-close" onclick="closeModal('partner-modal')">&times;</button>
+    </div>
+    <form id="partner-form">
+      <input type="hidden" id="partner-id">
+      <div class="field">
+        <label for="partner-name">Partner Name *</label>
+        <input id="partner-name" required>
+      </div>
+      <div class="field">
+        <label for="partner-logo">Logo Filename or Image URL *</label>
+        <input id="partner-logo" required>
+        <input type="file" id="partner-logo-file" accept="image/*" style="margin-top: 6px;" onchange="handleFileUpload(event, 'partner-logo', 'partner-logo-preview')">
+        <img id="partner-logo-preview" src="" alt="Preview" style="max-height: 50px; display: none; margin-top: 6px; border-radius: var(--radius-xs);">
+      </div>
+      <div class="row" style="margin-top: 20px; justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('partner-modal')">Cancel</button>
+        <button type="submit" class="btn">Save Partner</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: EDIT PROGRAMME AREA -->
+<div id="prog-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Edit Programme Area</h3>
+      <button class="modal-close" onclick="closeModal('prog-modal')">&times;</button>
+    </div>
+    <form id="prog-form">
+      <input type="hidden" id="prog-index">
+      <div class="field">
+        <label for="prog-short">Short Tab Name (Shown in Circle)</label>
+        <input id="prog-short" required>
+      </div>
+      <div class="field">
+        <label for="prog-title">Full Programme Title</label>
+        <input id="prog-title" required>
+      </div>
+      <div class="field">
+        <label for="prog-items">Activities / Focus Points (One per line)</label>
+        <textarea id="prog-items" rows="6" required></textarea>
+        <small>Enter each activity on its own line.</small>
+      </div>
+      <div class="row" style="margin-top: 20px; justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('prog-modal')">Cancel</button>
+        <button type="submit" class="btn">Save Programme</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ADD / EDIT VALUE -->
+<div id="value-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="val-modal-title">Core Value</h3>
+      <button class="modal-close" onclick="closeModal('value-modal')">&times;</button>
+    </div>
+    <form id="val-form">
+      <input type="hidden" id="val-index">
+      <div class="field">
+        <label for="val-title">Value Name *</label>
+        <input id="val-title" required placeholder="e.g. Dignity">
+      </div>
+      <div class="field">
+        <label for="val-desc">Description *</label>
+        <textarea id="val-desc" rows="3" required placeholder="Meaning and expression of this value..."></textarea>
+      </div>
+      <div class="row" style="margin-top: 20px; justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('value-modal')">Cancel</button>
+        <button type="submit" class="btn">Save Value</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Data & Logic -->
+<script src="data.js"></script>
+<script>
+(function() {
+  'use strict';
+
+  var auth = window.RHO_DATA.auth;
+
+  var gateWall = document.getElementById('gate-wall');
+  var deskView = document.getElementById('desk-view');
+  var logoutBtn = document.getElementById('desk-logout-btn');
+  var gateForm = document.getElementById('gate-form');
+  var gateErr = document.getElementById('gate-err');
+  var gateSubmitBtn = document.getElementById('gate-submit-btn');
+
+  // Check lockout
+  function checkLockout() {
+    var sec = auth.isLockedOut();
+    if (sec) {
+      gateSubmitBtn.disabled = true;
+      gateErr.textContent = 'Too many attempts. Workspace frozen for ' + sec + 's.';
+      setTimeout(checkLockout, 1000);
+    } else {
+      gateSubmitBtn.disabled = false;
+      if (gateErr.textContent.indexOf('frozen') !== -1) gateErr.textContent = '';
+    }
+  }
+
+  // Authentication check
+  function checkAuth() {
+    if (auth.isLoggedIn()) {
+      gateWall.style.display = 'none';
+      deskView.style.display = 'block';
+      logoutBtn.style.display = 'inline-flex';
+      renderWorkspace();
+    } else {
+      gateWall.style.display = 'flex';
+      deskView.style.display = 'none';
+      logoutBtn.style.display = 'none';
+      checkLockout();
+    }
+  }
+
+  // Authorize Submit
+  if (gateForm) {
+    gateForm.onsubmit = function(e) {
+      e.preventDefault();
+      var pass = document.getElementById('gate-pass').value;
+      var res = auth.login(pass);
+      if (res.success) {
+        gateErr.textContent = '';
+        checkAuth();
+        showToast('Authorized. Welcome to Relationship Haven Workspace!');
+      } else if (res.locked) {
+        checkLockout();
+      } else {
+        gateErr.textContent = 'Invalid key. Please check the access note.';
+      }
+    };
+  }
+
+  // Logout
+  if (logoutBtn) {
+    logoutBtn.onclick = function() {
+      auth.logout();
+      checkAuth();
+      showToast('Workspace closed.');
+    };
+  }
+
+  // Tabs
+  window.switchTab = function(tabId) {
+    document.querySelectorAll('.desk-tab').forEach(function(btn) {
+      btn.classList.toggle('active', btn.dataset.tab === tabId);
+    });
+    document.querySelectorAll('.tab-pane').forEach(function(pane) {
+      pane.classList.toggle('active', pane.id === tabId);
+    });
+  };
+
+  document.querySelectorAll('.desk-tab').forEach(function(btn) {
+    btn.onclick = function() {
+      switchTab(btn.dataset.tab);
+    };
+  });
+
+  // Modal helpers
+  window.openModal = function(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('active');
+  };
+
+  window.closeModal = function(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+  };
+
+  // Toast
+  window.showToast = function(msg) {
+    var tc = document.getElementById('toast-container');
+    if (!tc) return;
+    var t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = '<span>' + msg + '</span>';
+    tc.appendChild(t);
+    setTimeout(function() {
+      t.style.opacity = '0';
+      t.style.transform = 'translateY(10px)';
+      t.style.transition = 'all 0.3s ease';
+      setTimeout(function() { t.remove(); }, 320);
+    }, 3000);
+  };
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // Image dropdowns
+  function populateImageDropdowns() {
+    var data = window.RHO_DATA.get();
+    var imgs = data.availableImages || [];
+    ['post-image-select', 'act-image-select'].forEach(function(selId) {
+      var sel = document.getElementById(selId);
+      if (sel) {
+        sel.innerHTML = '<option value="">-- Choose existing website photograph --</option>';
+        imgs.forEach(function(item) {
+          var opt = document.createElement('option');
+          opt.value = item.value;
+          opt.textContent = item.label;
+          sel.appendChild(opt);
+        });
+      }
+    });
+  }
+
+  window.handleImageSelect = function(selectId, inputId) {
+    var val = document.getElementById(selectId).value;
+    if (val) {
+      document.getElementById(inputId).value = val;
+      var prev = document.getElementById(inputId + '-preview');
+      if (prev) {
+        prev.src = val;
+        prev.style.display = 'block';
+      }
+    }
+  };
+
+  window.handleFileUpload = function(e, inputId, previewId) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(event) {
+      var dataUrl = event.target.result;
+      document.getElementById(inputId).value = dataUrl;
+      var prev = document.getElementById(previewId);
+      if (prev) {
+        prev.src = dataUrl;
+        prev.style.display = 'block';
+      }
+      showToast('Image ready to save.');
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // Render Full Workspace
+  function renderWorkspace() {
+    var data = window.RHO_DATA.get();
+    var org = data.organization || {};
+    var home = data.home || {};
+    var about = data.about || {};
+    var impact = data.impactStory || {};
+    var news = data.news || [];
+    var activities = data.activities || [];
+    var partners = data.partners || [];
+    var programmes = data.programmes || [];
+    var values = about.values || [];
+
+    // Stats
+    document.getElementById('stat-news-count').textContent = news.filter(function(n) { return n.status === 'published'; }).length;
+    document.getElementById('stat-act-count').textContent = activities.length;
+    document.getElementById('stat-prog-count').textContent = programmes.length;
+    document.getElementById('stat-partner-count').textContent = partners.length;
+
+    // Overview
+    document.getElementById('ov-name').textContent = org.name || '';
+    document.getElementById('ov-tagline').textContent = org.tagline || '';
+    document.getElementById('ov-email').textContent = org.email || '';
+    document.getElementById('ov-phone').textContent = org.phone || 'to be announced';
+    document.getElementById('ov-location').textContent = org.location || '';
+    document.getElementById('ov-facebook').textContent = org.facebook || '';
+
+    // Form 1: Org details
+    document.getElementById('cfg-org-name').value = org.name || '';
+    document.getElementById('cfg-tagline').value = org.tagline || '';
+    document.getElementById('cfg-email').value = org.email || '';
+    document.getElementById('cfg-phone').value = org.phone || '';
+    document.getElementById('cfg-location').value = org.location || '';
+    document.getElementById('cfg-facebook').value = org.facebook || '';
+    document.getElementById('cfg-fburl').value = org.facebookUrl || '';
+    document.getElementById('cfg-video-embed').value = org.featuredVideoEmbed || '';
+    document.getElementById('cfg-reg-notice').value = org.registrationNotice || '';
+
+    // Form 2: Home text
+    document.getElementById('cfg-hero-slogan').value = home.heroSlogan || '';
+    document.getElementById('cfg-hero-title').value = home.heroTitle || '';
+    document.getElementById('cfg-hero-lead').value = home.heroLead || '';
+    document.getElementById('cfg-intro-slogan').value = home.introSlogan || '';
+    document.getElementById('cfg-intro-title').value = home.introTitle || '';
+    document.getElementById('cfg-intro-lead').value = home.introLead || '';
+
+    // Form 3: About statements
+    document.getElementById('cfg-vision').value = about.vision || '';
+    document.getElementById('cfg-mission').value = about.mission || '';
+
+    // Form 4: Impact Story
+    document.getElementById('cfg-story-kicker').value = impact.kicker || '';
+    document.getElementById('cfg-story-title').value = impact.title || '';
+    document.getElementById('cfg-story-intro').value = impact.intro || '';
+    document.getElementById('cfg-story-image').value = impact.image || '';
+
+    // Values Table
+    var vBody = document.getElementById('values-table-body');
+    vBody.innerHTML = '';
+    values.forEach(function(v, idx) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><strong>' + escapeHtml(v.title) + '</strong></td>' +
+        '<td>' + escapeHtml(v.desc) + '</td>' +
+        '<td><div class="btn-group">' +
+        '<button class="btn-icon" onclick="editValue(' + idx + ')">Edit</button>' +
+        '<button class="btn-icon btn-danger" onclick="deleteValue(' + idx + ')">Remove</button>' +
+        '</div></td>';
+      vBody.appendChild(tr);
+    });
+
+    // Programmes Table
+    var prBody = document.getElementById('progs-table-body');
+    prBody.innerHTML = '';
+    programmes.forEach(function(p, idx) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><span class="badge">' + escapeHtml(p.shortName) + '</span></td>' +
+        '<td><strong>' + escapeHtml(p.title) + '</strong></td>' +
+        '<td>' + (p.items ? p.items.length : 0) + ' focus areas</td>' +
+        '<td><div class="btn-group">' +
+        '<button class="btn-icon" onclick="editProgramme(' + idx + ')">Edit</button>' +
+        '</div></td>';
+      prBody.appendChild(tr);
+    });
+
+    // Activities Table
+    var aBody = document.getElementById('act-table-body');
+    aBody.innerHTML = '';
+    activities.forEach(function(act) {
+      var tr = document.createElement('tr');
+      var st = (act.status || 'completed').toLowerCase();
+      tr.innerHTML = '<td><img src="' + escapeHtml(act.image || 'r7.jpeg') + '" class="thumb-preview" alt=""></td>' +
+        '<td><strong>' + escapeHtml(act.title) + '</strong></td>' +
+        '<td>' + escapeHtml(act.category || '-') + '</td>' +
+        '<td><span class="badge badge-' + st + '">' + escapeHtml(act.status || 'Completed') + '</span></td>' +
+        '<td>' + escapeHtml(act.location || '') + ' (' + escapeHtml(act.date || '') + ')</td>' +
+        '<td><div class="btn-group">' +
+        '<button class="btn-icon" onclick="editActivity(\'' + act.id + '\')">Edit</button>' +
+        '<button class="btn-icon btn-danger" onclick="deleteActivity(\'' + act.id + '\')">Delete</button>' +
+        '</div></td>';
+      aBody.appendChild(tr);
+    });
+
+    // News Table
+    var nBody = document.getElementById('news-table-body');
+    nBody.innerHTML = '';
+    news.forEach(function(n) {
+      var tr = document.createElement('tr');
+      var isPub = n.status === 'published';
+      tr.innerHTML = '<td><img src="' + escapeHtml(n.image || 'r4.jpeg') + '" class="thumb-preview" alt=""></td>' +
+        '<td><strong>' + escapeHtml(n.title) + '</strong></td>' +
+        '<td><span class="badge">' + escapeHtml(n.category || 'General') + '</span></td>' +
+        '<td>' + escapeHtml(n.date || '-') + '</td>' +
+        '<td><span class="badge badge-' + (isPub ? 'published' : 'draft') + '">' + (isPub ? 'Live' : 'Draft') + '</span></td>' +
+        '<td><div class="btn-group">' +
+        '<button class="btn-icon" onclick="editPost(\'' + n.id + '\')">Edit</button>' +
+        '<button class="btn-icon" onclick="togglePostStatus(\'' + n.id + '\')">' + (isPub ? 'Unpublish' : 'Publish') + '</button>' +
+        '<button class="btn-icon btn-danger" onclick="deletePost(\'' + n.id + '\')">Delete</button>' +
+        '</div></td>';
+      nBody.appendChild(tr);
+    });
+
+    // Partners Table
+    var pBody = document.getElementById('partners-table-body');
+    pBody.innerHTML = '';
+    partners.forEach(function(p) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><img src="' + escapeHtml(p.logo) + '" class="thumb-preview" alt="" style="object-fit: contain; background:#fff;"></td>' +
+        '<td><strong>' + escapeHtml(p.name) + '</strong></td>' +
+        '<td><code>' + escapeHtml(p.logo) + '</code></td>' +
+        '<td><div class="btn-group">' +
+        '<button class="btn-icon" onclick="editPartner(\'' + p.id + '\')">Edit</button>' +
+        '<button class="btn-icon btn-danger" onclick="deletePartner(\'' + p.id + '\')">Remove</button>' +
+        '</div></td>';
+      pBody.appendChild(tr);
+    });
+
+    populateImageDropdowns();
+  }
+
+  // Form Handlers
+  document.getElementById('org-form').onsubmit = function(e) {
+    e.preventDefault();
+    var data = window.RHO_DATA.get();
+    data.organization = Object.assign({}, data.organization, {
+      name: document.getElementById('cfg-org-name').value.trim(),
+      tagline: document.getElementById('cfg-tagline').value.trim(),
+      email: document.getElementById('cfg-email').value.trim(),
+      phone: document.getElementById('cfg-phone').value.trim(),
+      location: document.getElementById('cfg-location').value.trim(),
+      facebook: document.getElementById('cfg-facebook').value.trim(),
+      facebookUrl: document.getElementById('cfg-fburl').value.trim(),
+      featuredVideoEmbed: document.getElementById('cfg-video-embed').value.trim(),
+      registrationNotice: document.getElementById('cfg-reg-notice').value.trim()
+    });
+    window.RHO_DATA.save(data);
+    renderWorkspace();
+    showToast('Organization details updated successfully!');
+  };
+
+  document.getElementById('home-form').onsubmit = function(e) {
+    e.preventDefault();
+    var data = window.RHO_DATA.get();
+    data.home = Object.assign({}, data.home, {
+      heroSlogan: document.getElementById('cfg-hero-slogan').value.trim(),
+      heroTitle: document.getElementById('cfg-hero-title').value.trim(),
+      heroLead: document.getElementById('cfg-hero-lead').value.trim(),
+      introSlogan: document.getElementById('cfg-intro-slogan').value.trim(),
+      introTitle: document.getElementById('cfg-intro-title').value.trim(),
+      introLead: document.getElementById('cfg-intro-lead').value.trim()
+    });
+    window.RHO_DATA.save(data);
+    renderWorkspace();
+    showToast('Home text updated successfully!');
+  };
+
+  document.getElementById('about-form').onsubmit = function(e) {
+    e.preventDefault();
+    var data = window.RHO_DATA.get();
+    data.about = Object.assign({}, data.about, {
+      vision: document.getElementById('cfg-vision').value.trim(),
+      mission: document.getElementById('cfg-mission').value.trim()
+    });
+    window.RHO_DATA.save(data);
+    renderWorkspace();
+    showToast('Vision & Mission statements saved!');
+  };
+
+  document.getElementById('impact-form').onsubmit = function(e) {
+    e.preventDefault();
+    var data = window.RHO_DATA.get();
+    data.impactStory = Object.assign({}, data.impactStory, {
+      kicker: document.getElementById('cfg-story-kicker').value.trim(),
+      title: document.getElementById('cfg-story-title').value.trim(),
+      intro: document.getElementById('cfg-story-intro').value.trim(),
+      image: document.getElementById('cfg-story-image').value.trim()
+    });
+    window.RHO_DATA.save(data);
+    renderWorkspace();
+    showToast('Impact story updated!');
+  };
+
+  // Programme Area Edit
+  window.editProgramme = function(idx) {
+    var data = window.RHO_DATA.get();
+    var p = data.programmes[idx];
+    if (!p) return;
+    document.getElementById('prog-index').value = idx;
+    document.getElementById('prog-short').value = p.shortName || '';
+    document.getElementById('prog-title').value = p.title || '';
+    document.getElementById('prog-items').value = (p.items || []).join('\n');
+    openModal('prog-modal');
+  };
+
+  document.getElementById('prog-form').onsubmit = function(e) {
+    e.preventDefault();
+    var idx = parseInt(document.getElementById('prog-index').value, 10);
+    var data = window.RHO_DATA.get();
+    var lines = document.getElementById('prog-items').value.split('\n')
+      .map(function(s) { return s.trim(); })
+      .filter(function(s) { return s.length > 0; });
+
+    if (data.programmes[idx]) {
+      data.programmes[idx].shortName = document.getElementById('prog-short').value.trim();
+      data.programmes[idx].title = document.getElementById('prog-title').value.trim();
+      data.programmes[idx].items = lines;
+      window.RHO_DATA.save(data);
+      closeModal('prog-modal');
+      renderWorkspace();
+      showToast('Programme area updated!');
+    }
+  };
+
+  // Value Edit / Add
+  window.openValueModal = function() {
+    document.getElementById('val-modal-title').textContent = 'Add Core Value';
+    document.getElementById('val-index').value = '';
+    document.getElementById('val-title').value = '';
+    document.getElementById('val-desc').value = '';
+    openModal('value-modal');
+  };
+
+  window.editValue = function(idx) {
+    var data = window.RHO_DATA.get();
+    var v = data.about.values[idx];
+    if (!v) return;
+    document.getElementById('val-modal-title').textContent = 'Edit Core Value';
+    document.getElementById('val-index').value = idx;
+    document.getElementById('val-title').value = v.title || '';
+    document.getElementById('val-desc').value = v.desc || '';
+    openModal('value-modal');
+  };
+
+  window.deleteValue = function(idx) {
+    if (!confirm('Remove this core value?')) return;
+    var data = window.RHO_DATA.get();
+    data.about.values.splice(idx, 1);
+    window.RHO_DATA.save(data);
+    renderWorkspace();
+    showToast('Value removed.');
+  };
+
+  document.getElementById('val-form').onsubmit = function(e) {
+    e.preventDefault();
+    var data = window.RHO_DATA.get();
+    var idxStr = document.getElementById('val-index').value;
+    var item = {
+      title: document.getElementById('val-title').value.trim(),
+      desc: document.getElementById('val-desc').value.trim()
+    };
+    if (!data.about.values) data.about.values = [];
+    if (idxStr !== '') {
+      data.about.values[parseInt(idxStr, 10)] = item;
+    } else {
+      data.about.values.push(item);
+    }
+    window.RHO_DATA.save(data);
+    closeModal('value-modal');
+    renderWorkspace();
+    showToast('Core value saved!');
+  };
+
+  // Announcement Modal & Submit
+  window.openPostModal = function() {
+    document.getElementById('post-modal-title').textContent = 'New Announcement';
+    document.getElementById('post-id').value = '';
+    document.getElementById('post-title').value = '';
+    document.getElementById('post-category').value = 'Mental Health';
+    document.getElementById('post-date').value = new Date().toISOString().split('T')[0];
+    document.getElementById('post-author').value = 'Relationship Haven Team';
+    document.getElementById('post-status').value = 'published';
+    document.getElementById('post-image').value = 'r4.jpeg';
+    document.getElementById('post-excerpt').value = '';
+    document.getElementById('post-content').value = '';
+    document.getElementById('post-link').value = '';
+    var prev = document.getElementById('post-image-preview');
+    prev.src = 'r4.jpeg';
+    prev.style.display = 'block';
+    openModal('post-modal');
+  };
+
+  window.editPost = function(id) {
+    var data = window.RHO_DATA.get();
+    var n = (data.news || []).find(function(item) { return item.id === id; });
+    if (!n) return;
+    document.getElementById('post-modal-title').textContent = 'Edit Announcement';
+    document.getElementById('post-id').value = n.id;
+    document.getElementById('post-title').value = n.title || '';
+    document.getElementById('post-category').value = n.category || 'Mental Health';
+    document.getElementById('post-date').value = n.date || '';
+    document.getElementById('post-author').value = n.author || '';
+    document.getElementById('post-status').value = n.status || 'published';
+    document.getElementById('post-image').value = n.image || '';
+    document.getElementById('post-excerpt').value = n.excerpt || '';
+    document.getElementById('post-content').value = n.content || '';
+    document.getElementById('post-link').value = n.link || '';
+    var prev = document.getElementById('post-image-preview');
+    if (n.image) {
+      prev.src = n.image;
+      prev.style.display = 'block';
+    } else {
+      prev.style.display = 'none';
+    }
+    openModal('post-modal');
+  };
+
+  window.togglePostStatus = function(id) {
+    var data = window.RHO_DATA.get();
+    var n = (data.news || []).find(function(item) { return item.id === id; });
+    if (!n) return;
+    n.status = (n.status === 'published') ? 'draft' : 'published';
+    window.RHO_DATA.save(data);
+    renderWorkspace();
+    showToast('Status updated to ' + n.status + '.');
+  };
+
+  window.deletePost = function(id) {
+    if (!confirm('Delete this announcement?')) return;
+    var data = window.RHO_DATA.get();
+    data.news = (data.news || []).filter(function(item) { return item.id !== id; });
+    window.RHO_DATA.save(data);
+    renderWorkspace();
+    showToast('Announcement removed.');
+  };
+
+  document.getElementById('post-form').onsubmit = function(e) {
+    e.preventDefault();
+    var data = window.RHO_DATA.get();
+    var id = document.getElementById('post-id').value;
+    var item = {
+      id: id || ('news-' + Date.now()),
+      title: document.getElementById('post-title').value.trim(),
+      category: document.getElementById('post-category').value,
+      date: document.getElementById('post-date').value,
+      author: document.getElementById('post-author').value.trim(),
+      status: document.getElementById('post-status').value,
+      image: document.getElementById('post-image').value.trim(),
+      excerpt: document.getElementById('post-excerpt').value.trim(),
+      content: document.getElementById('post-content').value.trim(),
+      link: document.getElementById('post-link').value.trim()
+    };
+    if (!data.news) data.news = [];
+    if (id) {
+      var idx = data.news.findIndex(function(n) { return n.id === id; });
+      if (idx !== -1) data.news[idx] = item;
+    } else {
+      data.news.unshift(item);
+    }
+    window.RHO_DATA.save(data);
+    closeModal('post-modal');
+    renderWorkspace();
+    showToast('Announcement saved!');
+  };
+
+  // Activity Modal & Submit
+  window.openActivityModal = function() {
+    document.getElementById('act-modal-title').textContent = 'New Activity / Event';
+    document.getElementById('act-id').value = '';
+    document.getElementById('act-title').value = '';
+    document.getElementById('act-category').value = 'Community Outreach';
+    document.getElementById('act-status').value = 'completed';
+    document.getElementById('act-date').value = 'October 2026';
+    document.getElementById('act-location').value = 'Nairobi County';
+    document.getElementById('act-image').value = 'r7.jpeg';
+    document.getElementById('act-desc').value = '';
+    var prev = document.getElementById('act-image-preview');
+    prev.src = 'r7.jpeg';
+    prev.style.display = 'block';
+    openModal('activity-modal');
+  };
+
+  window.editActivity = function(id) {
+    var data = window.RHO_DATA.get();
+    var a = (data.activities || []).find(function(item) { return item.id === id; });
+    if (!a) return;
+    document.getElementById('act-modal-title').textContent = 'Edit Activity';
+    document.getElementById('act-id').value = a.id;
+    document.getElementById('act-title').value = a.title || '';
+    document.getElementById('act-category').value = a.category || 'Community Outreach';
+    document.getElementById('act-status').value = a.status || 'completed';
+    document.getElementById('act-date').value = a.date || '';
+    document.getElementById('act-location').value = a.location || '';
+    document.getElementById('act-image').value = a.image || '';
+    document.getElementById('act-desc').value = a.description || '';
+    var prev = document.getElementById('act-image-preview');
+    if (a.image) {
+      prev.src = a.image;
+      prev.style.display = 'block';
+    } else {
+      prev.style.display = 'none';
+    }
+    openModal('activity-modal');
+  };
+
+  window.deleteActivity = function(id) {
+    if (!confirm('Remove this activity?')) return;
+    var data = window.RHO_DATA.get();
+    data.activities = (data.activities || []).filter(function(item) { return item.id !== id; });
+    window.RHO_DATA.save(data);
+    renderWorkspace();
+    showToast('Activity removed.');
+  };
+
+  document.getElementById('activity-form').onsubmit = function(e) {
+    e.preventDefault();
+    var data = window.RHO_DATA.get();
+    var id = document.getElementById('act-id').value;
+    var item = {
+      id: id || ('act-' + Date.now()),
+      title: document.getElementById('act-title').value.trim(),
+      category: document.getElementById('act-category').value,
+      status: document.getElementById('act-status').value,
+      date: document.getElementById('act-date').value.trim(),
+      location: document.getElementById('act-location').value.trim(),
+      image: document.getElementById('act-image').value.trim(),
+      description: document.getElementById('act-desc').value.trim()
+    };
+    if (!data.activities) data.activities = [];
+    if (id) {
+      var idx = data.activities.findIndex(function(a) { return a.id === id; });
+      if (idx !== -1) data.activities[idx] = item;
+    } else {
+      data.activities.push(item);
+    }
+    window.RHO_DATA.save(data);
+    closeModal('activity-modal');
+    renderWorkspace();
+    showToast('Activity saved!');
+  };
+
+  // Partner Modal & Submit
+  window.openPartnerModal = function() {
+    document.getElementById('partner-modal-title').textContent = 'New Partner Organization';
+    document.getElementById('partner-id').value = '';
+    document.getElementById('partner-name').value = '';
+    document.getElementById('partner-logo').value = '';
+    document.getElementById('partner-logo-preview').style.display = 'none';
+    openModal('partner-modal');
+  };
+
+  window.editPartner = function(id) {
+    var data = window.RHO_DATA.get();
+    var p = (data.partners || []).find(function(item) { return item.id === id; });
+    if (!p) return;
+    document.getElementById('partner-modal-title').textContent = 'Edit Partner';
+    document.getElementById('partner-id').value = p.id;
+    document.getElementById('partner-name').value = p.name || '';
+    document.getElementById('partner-logo').value = p.logo || '';
+    var prev = document.getElementById('partner-logo-preview');
+    if (p.logo) {
+      prev.src = p.logo;
+      prev.style.display = 'block';
+    } else {
+      prev.style.display = 'none';
+    }
+    openModal('partner-modal');
+  };
+
+  window.deletePartner = function(id) {
+    if (!confirm('Remove this partner?')) return;
+    var data = window.RHO_DATA.get();
+    data.partners = (data.partners || []).filter(function(p) { return p.id !== id; });
+    window.RHO_DATA.save(data);
+    renderWorkspace();
+    showToast('Partner removed.');
+  };
+
+  document.getElementById('partner-form').onsubmit = function(e) {
+    e.preventDefault();
+    var data = window.RHO_DATA.get();
+    var id = document.getElementById('partner-id').value;
+    var item = {
+      id: id || ('p-' + Date.now()),
+      name: document.getElementById('partner-name').value.trim(),
+      logo: document.getElementById('partner-logo').value.trim()
+    };
+    if (!data.partners) data.partners = [];
+    if (id) {
+      var idx = data.partners.findIndex(function(p) { return p.id === id; });
+      if (idx !== -1) data.partners[idx] = item;
+    } else {
+      data.partners.push(item);
+    }
+    window.RHO_DATA.save(data);
+    closeModal('partner-modal');
+    renderWorkspace();
+    showToast('Partner saved.');
+  };
+
+  // Backup & Restore
+  window.exportDataJsonFile = function() {
+    var json = window.RHO_DATA.exportJSON();
+    var blob = new Blob([json], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'rho-site-records.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('JSON backup downloaded!');
+  };
+
+  window.exportDataJsFile = function() {
+    var content = window.RHO_DATA.exportDataJs();
+    var blob = new Blob([content], { type: 'application/javascript' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'data.js';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Exported data.js downloaded!');
+  };
+
+  var importFileInput = document.getElementById('import-json-file');
+  if (importFileInput) {
+    importFileInput.addEventListener('change', function(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(event) {
+        if (window.RHO_DATA.importJSON(event.target.result)) {
+          renderWorkspace();
+          showToast('Backup restored successfully!');
+        } else {
+          alert('Could not restore. Invalid file format.');
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  window.confirmResetDefaults = function() {
+    if (confirm('Reset all content back to factory defaults?')) {
+      window.RHO_DATA.reset();
+      renderWorkspace();
+      showToast('Reset complete.');
+    }
+  };
+
+  // Password Update
+  var passForm = document.getElementById('password-form');
+  if (passForm) {
+    passForm.onsubmit = function(e) {
+      e.preventDefault();
+      var curr = document.getElementById('curr-pass').value;
+      var newP = document.getElementById('new-pass').value;
+      var conf = document.getElementById('confirm-pass').value;
+      var errEl = document.getElementById('pass-err');
+
+      if (!auth.verify(curr)) {
+        errEl.textContent = 'Current passcode is incorrect.';
+        return;
+      }
+      if (newP !== conf) {
+        errEl.textContent = 'New passcode and confirmation do not match.';
+        return;
+      }
+      if (newP.length < 4) {
+        errEl.textContent = 'Passcode must be at least 4 characters.';
+        return;
+      }
+
+      auth.setPassword(newP);
+      errEl.textContent = '';
+      passForm.reset();
+      showToast('Access passcode updated successfully!');
+    };
+  }
+
+  checkAuth();
+
+})();
+</script>
+</body>
+</html>
